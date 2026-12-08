@@ -5,16 +5,23 @@ import {
   enableIndexedDbPersistence,
   connectFirestoreEmulator 
 } from 'firebase/firestore';
-import { getStorage } from 'firebase/storage';
 
-// Configuración de Firebase - REEMPLAZAR CON TUS CREDENCIALES
+function requiredEnv(name: string, value: string | undefined): string {
+  if (!value) {
+    throw new Error(`Falta ${name}. Copiá .env.example a .env y completá el proyecto Firebase (plan Spark, sin facturación).`);
+  }
+  return value;
+}
+
 const firebaseConfig = {
-  apiKey: import.meta.env.VITE_FIREBASE_API_KEY || "demo-api-key",
-  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || "demo-project.firebaseapp.com",
-  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID || "demo-project",
-  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET || "demo-project.appspot.com",
-  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID || "123456789",
-  appId: import.meta.env.VITE_FIREBASE_APP_ID || "1:123456789:web:abcdef"
+  apiKey: requiredEnv('VITE_FIREBASE_API_KEY', import.meta.env.VITE_FIREBASE_API_KEY),
+  authDomain: requiredEnv('VITE_FIREBASE_AUTH_DOMAIN', import.meta.env.VITE_FIREBASE_AUTH_DOMAIN),
+  projectId: requiredEnv('VITE_FIREBASE_PROJECT_ID', import.meta.env.VITE_FIREBASE_PROJECT_ID),
+  messagingSenderId: requiredEnv(
+    'VITE_FIREBASE_MESSAGING_SENDER_ID',
+    import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID
+  ),
+  appId: requiredEnv('VITE_FIREBASE_APP_ID', import.meta.env.VITE_FIREBASE_APP_ID),
 };
 
 // Inicializar Firebase
@@ -23,7 +30,6 @@ const app = initializeApp(firebaseConfig);
 // Servicios
 export const auth = getAuth(app);
 export const db = getFirestore(app);
-export const storage = getStorage(app);
 
 // Habilitar persistencia offline (CRÍTICO PARA PWA)
 if (typeof window !== 'undefined') {

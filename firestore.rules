@@ -1,8 +1,19 @@
 rules_version = '2';
+
 service cloud.firestore {
   match /databases/{database}/documents {
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    // Un documento no puede pasar de ~900 KB (el tope de Firestore es 1 MB).
+    function documentoRazonable() {
+      return request.resource.size < 900 * 1024;
+    }
+
     match /cuentas/{uid}/{document=**} {
-      allow read, write: if request.auth != null && request.auth.uid == uid;
+      allow read, delete: if isOwner(uid);
+      allow create, update: if isOwner(uid) && documentoRazonable();
     }
   }
 }

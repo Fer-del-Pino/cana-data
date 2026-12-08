@@ -5,6 +5,7 @@ import { Settings, ClipboardList, Download, CalendarClock, Wallet } from 'lucide
 import { getStoredProdId } from '../contexts/ProductorContext';
 import { useAuth } from '../hooks/useAuth';
 import { plantillaTareaService } from '../services/plantillaTareaService';
+import { descargarJson, exportarCuenta } from '../services/backupService';
 import { SEED_PLANTILLAS } from '../lib/seedPlantillas';
 import { mensajeError, mensajes } from '../lib/mensajes';
 import { LoadingSpinner } from '../components/LoadingSpinner';
@@ -15,6 +16,7 @@ export const Configuracion: React.FC = () => {
   const [plantillaCount, setPlantillaCount] = useState(0);
   const [loading, setLoading] = useState(true);
   const [seeding, setSeeding] = useState(false);
+  const [exportando, setExportando] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
 
   useEffect(() => {
@@ -45,6 +47,22 @@ export const Configuracion: React.FC = () => {
       setMessage(mensajeError(err, mensajes.pantallas.errorCargarPlantillas));
     } finally {
       setSeeding(false);
+    }
+  };
+
+  const handleExportar = async () => {
+    if (!user) return;
+    try {
+      setExportando(true);
+      setMessage(null);
+      const data = await exportarCuenta(user.uid);
+      const fecha = new Date().toISOString().slice(0, 10);
+      descargarJson(`cana-data-${fecha}.json`, data);
+      setMessage('Copia descargada. Guardala en tu computadora.');
+    } catch (err) {
+      setMessage(mensajeError(err, 'No se pudo descargar la copia de tus datos.'));
+    } finally {
+      setExportando(false);
     }
   };
 
@@ -129,6 +147,25 @@ export const Configuracion: React.FC = () => {
             {plantillaCount !== 1 ? 's' : ''}
           </p>
         </Link>
+
+        <div className="rounded-xl border border-gray-850 bg-surface p-6">
+          <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-accent/10">
+            <Download className="h-6 w-6 text-accent" />
+          </div>
+          <h2 className="text-lg font-semibold text-white">Copia de tus datos</h2>
+          <p className="mt-2 text-sm text-gray-400">
+            Descarga un archivo JSON con empresas, lotes, zafras y tareas. Queda en tu computadora.
+          </p>
+          <button
+            type="button"
+            onClick={handleExportar}
+            disabled={exportando}
+            className="btn-primary mt-4 flex items-center gap-2 disabled:opacity-50"
+          >
+            <Download className="h-4 w-4" />
+            {exportando ? 'Armando copia...' : 'Descargar mis datos'}
+          </button>
+        </div>
 
         {plantillaCount === 0 && (
           <div className="rounded-xl border border-gray-850 bg-surface p-6">

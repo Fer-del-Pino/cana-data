@@ -2,66 +2,7 @@ rules_version = '2';
 
 service firebase.storage {
   match /b/{bucket}/o {
-    
-    // Función helper para verificar autenticación
-    function isAuthenticated() {
-      return request.auth != null;
-    }
-    
-    // Función helper para verificar tamaño de archivo
-    function isValidSize(maxSizeMB) {
-      return request.resource.size < maxSizeMB * 1024 * 1024;
-    }
-    
-    // Función helper para verificar tipo de archivo
-    function isValidType(allowedTypes) {
-      return request.resource.contentType in allowedTypes;
-    }
-    
-    // ========== POLÍGONOS KMZ ==========
-    match /polygons/{userId}/{loteId}/{fileName} {
-      allow read: if isAuthenticated();
-      allow write: if isAuthenticated() && 
-                      request.auth.uid == userId &&
-                      isValidSize(5) && // Máximo 5MB
-                      isValidType(['application/vnd.google-earth.kmz', 
-                                  'application/vnd.google-earth.kml+xml']);
-      allow delete: if isAuthenticated() && request.auth.uid == userId;
-    }
-    
-    // ========== FOTOS DE MONITOREOS ==========
-    match /monitoreos/{userId}/{zafraId}/{tipo}/{fileName} {
-      allow read: if isAuthenticated();
-      allow write: if isAuthenticated() && 
-                      request.auth.uid == userId &&
-                      isValidSize(10) && // Máximo 10MB
-                      isValidType(['image/jpeg', 'image/png', 'image/webp']);
-      allow delete: if isAuthenticated() && request.auth.uid == userId;
-    }
-    
-    // ========== EXPORTACIONES/REPORTES ==========
-    match /exports/{userId}/{fileName} {
-      allow read: if isAuthenticated() && request.auth.uid == userId;
-      allow write: if isAuthenticated() && 
-                      request.auth.uid == userId &&
-                      isValidSize(50) && // Máximo 50MB
-                      isValidType(['application/pdf', 
-                                  'text/csv', 
-                                  'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet']);
-      allow delete: if isAuthenticated() && request.auth.uid == userId;
-    }
-    
-    // ========== AVATARES DE USUARIO ==========
-    match /avatars/{userId} {
-      allow read: if isAuthenticated();
-      allow write: if isAuthenticated() && 
-                      request.auth.uid == userId &&
-                      isValidSize(2) && // Máximo 2MB
-                      isValidType(['image/jpeg', 'image/png', 'image/webp']);
-      allow delete: if isAuthenticated() && request.auth.uid == userId;
-    }
-    
-    // ========== NEGACIONES EXPLÍCITAS ==========
+    // La app no usa Storage. Todo queda en Firestore (plan Spark, sin costo).
     match /{allPaths=**} {
       allow read, write: if false;
     }
