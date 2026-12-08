@@ -33,7 +33,7 @@ import { mensajeError, mensajes } from '../lib/mensajes';
 import { LoadingSpinner } from '../components/LoadingSpinner';
 import { ErrorAviso } from '../components/ErrorAviso';
 
-const CHART_COLORS = ['#F59E0B', '#10B981', '#3B82F6', '#8B5CF6', '#EF4444', '#06B6D4'];
+const CHART_COLORS = ['#CFCB35', '#8FB59A', '#ADB12A', '#728469', '#E7E4C4', '#314A3B'];
 
 const ChartTooltip = ({
   active,
@@ -236,17 +236,17 @@ export const DatosProductor: React.FC = () => {
                 ) : (
                   <ResponsiveContainer width="100%" height={260}>
                     <BarChart data={kpi.costosPorCategoria} layout="vertical">
-                      <CartesianGrid strokeDasharray="3 3" stroke="#374151" />
-                      <XAxis type="number" stroke="#9CA3AF" fontSize={11} />
+                      <CartesianGrid strokeDasharray="3 3" stroke="#314A3B" />
+                      <XAxis type="number" stroke="#A3B5A6" fontSize={11} />
                       <YAxis
                         type="category"
                         dataKey="label"
-                        stroke="#9CA3AF"
+                        stroke="#A3B5A6"
                         fontSize={11}
                         width={90}
                       />
                       <Tooltip content={<ChartTooltip />} />
-                      <Bar dataKey="total" name="USD" fill="#F59E0B" radius={[0, 4, 4, 0]} />
+                      <Bar dataKey="total" name="USD" fill="#CFCB35" radius={[0, 4, 4, 0]} />
                     </BarChart>
                   </ResponsiveContainer>
                 )}
@@ -262,11 +262,11 @@ export const DatosProductor: React.FC = () => {
               ) : (
                 <ResponsiveContainer width="100%" height={260}>
                   <BarChart data={kpi.superficiePorEstablecimiento}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#374151" />
-                    <XAxis dataKey="nombre" stroke="#9CA3AF" fontSize={11} />
-                    <YAxis stroke="#9CA3AF" fontSize={11} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#314A3B" />
+                    <XAxis dataKey="nombre" stroke="#A3B5A6" fontSize={11} />
+                    <YAxis stroke="#A3B5A6" fontSize={11} />
                     <Tooltip content={<ChartTooltip />} />
-                    <Bar dataKey="ha" name="ha" fill="#10B981" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="ha" name="ha" fill="#8FB59A" radius={[4, 4, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               )}
@@ -284,14 +284,14 @@ export const DatosProductor: React.FC = () => {
               ) : (
                 <ResponsiveContainer width="100%" height={260}>
                   <BarChart data={kpi.margenPorZafra}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#374151" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#314A3B" />
                     <XAxis
                       dataKey="periodo"
-                      stroke="#9CA3AF"
+                      stroke="#A3B5A6"
                       fontSize={11}
                       tickFormatter={(v) => `${v}`}
                     />
-                    <YAxis stroke="#9CA3AF" fontSize={11} />
+                    <YAxis stroke="#A3B5A6" fontSize={11} />
                     <Tooltip
                       content={({ active, payload }) => {
                         if (!active || !payload?.length) return null;
@@ -308,7 +308,7 @@ export const DatosProductor: React.FC = () => {
                         );
                       }}
                     />
-                    <Bar dataKey="margenHa" name="USD/ha" fill="#3B82F6" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="margenHa" name="USD/ha" fill="#ADB12A" radius={[4, 4, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               )}

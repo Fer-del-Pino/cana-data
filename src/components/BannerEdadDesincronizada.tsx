@@ -69,7 +69,7 @@ export const BannerEdadDesincronizada: React.FC<BannerEdadDesincronizadaProps> =
             <p className="text-sm font-medium text-white">Edad desincronizada</p>
             <p className="mt-1 text-sm text-gray-400">
               Figura <strong className="text-white">{EDAD_CAÑAVERAL_LABELS[cañaveral.edad]}</strong>
-              , pero según plantación y zafras en Cana-Data debería ser{' '}
+              , pero según plantación y zafras en Cana Data debería ser{' '}
               <strong className="text-white">{EDAD_CAÑAVERAL_LABELS[edadEsperada]}</strong>
               {' '}({ciclosPrevios} ciclo{ciclosPrevios === 1 ? '' : 's'} previo
               {ciclosPrevios === 1 ? '' : 's'} + {zafrasCerradas} cerrada

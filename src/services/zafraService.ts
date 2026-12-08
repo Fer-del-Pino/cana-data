@@ -29,6 +29,7 @@ export interface ZafraConContexto extends Zafra {
   loteId: string;
   cañaveralId: string;
   cañaveralNombre: string;
+  estNombre: string;
   loteNombre: string;
   superficieHa: number;
   variedad: string;
@@ -66,6 +67,22 @@ export interface CierreEconomicoContext {
 
 export function getZafraPeriodo(zafra: Zafra): string {
   return zafra.periodo ?? zafra.campaña ?? '';
+}
+
+const zafrasInflight = new Map<string, Promise<ZafraConContexto[]>>();
+
+function cargarTodasLasZafras(uid: string, prodId: string): Promise<ZafraConContexto[]> {
+  const key = `${uid}/${prodId}`;
+  const enCurso = zafrasInflight.get(key);
+  if (enCurso) return enCurso;
+  const pendiente = (async () => {
+    const { cañaverales } = await estructuraService.cargarArbol(uid, prodId);
+    return zafraService.zafrasDeCañaverales(uid, prodId, cañaverales);
+  })().finally(() => {
+    zafrasInflight.delete(key);
+  });
+  zafrasInflight.set(key, pendiente);
+  return pendiente;
 }
 
 export const zafraService = {
@@ -344,11 +361,12 @@ export const zafraService = {
   },
 
   getZafrasAbiertas: async (uid: string, prodId: string): Promise<ZafraConContexto[]> => {
-    return zafraService.iterarZafras(uid, prodId, (z) => z.estado === 'ABIERTA');
+    const todas = await cargarTodasLasZafras(uid, prodId);
+    return todas.filter((z) => z.estado === 'ABIERTA');
   },
 
   getTodasLasZafras: async (uid: string, prodId: string): Promise<ZafraConContexto[]> => {
-    return zafraService.iterarZafras(uid, prodId);
+    return cargarTodasLasZafras(uid, prodId);
   },
 
   contextoDesdeCañaveral: (
@@ -362,6 +380,7 @@ export const zafraService = {
     loteId: cañaveral.loteId,
     cañaveralId: cañaveral.id,
     cañaveralNombre: cañaveral.nombre,
+    estNombre: cañaveral.estNombre,
     loteNombre: cañaveral.loteNombre,
     superficieHa: cañaveral.superficieHa,
     variedad: cañaveral.variedad,
@@ -375,22 +394,21 @@ export const zafraService = {
     cañaverales: CañaveralConContexto[],
     filtro?: (zafra: Zafra) => boolean
   ): Promise<ZafraConContexto[]> => {
-    const resultado: ZafraConContexto[] = [];
-    for (const cañaveral of cañaverales) {
-      const zafrias = await zafraService.getZafrias(
-        uid,
-        prodId,
-        cañaveral.estId,
-        cañaveral.loteId,
-        cañaveral.id
-      );
-      for (const zafra of zafrias) {
-        if (!filtro || filtro(zafra)) {
-          resultado.push(zafraService.contextoDesdeCañaveral(prodId, cañaveral, zafra));
-        }
-      }
-    }
-    return resultado;
+    const listas = await Promise.all(
+      cañaverales.map(async (cañaveral) => {
+        const zafrias = await zafraService.getZafrias(
+          uid,
+          prodId,
+          cañaveral.estId,
+          cañaveral.loteId,
+          cañaveral.id
+        );
+        return zafrias
+          .filter((zafra) => !filtro || filtro(zafra))
+          .map((zafra) => zafraService.contextoDesdeCañaveral(prodId, cañaveral, zafra));
+      })
+    );
+    return listas.flat();
   },
 
   getCañaveralesPendientesPeriodo: async (
@@ -398,17 +416,22 @@ export const zafraService = {
     prodId: string,
     periodo: string
   ): Promise<CañaveralPendienteZafra[]> => {
-    const { cañaverales } = await estructuraService.cargarArbol(uid, prodId);
-    const pendientes: CañaveralPendienteZafra[] = [];
+    const [{ cañaverales }, zafras] = await Promise.all([
+      estructuraService.cargarArbol(uid, prodId),
+      cargarTodasLasZafras(uid, prodId),
+    ]);
+    const porCañaveral = new Map<string, ZafraConContexto[]>();
+    for (const zafra of zafras) {
+      const key = `${zafra.estId}/${zafra.loteId}/${zafra.cañaveralId}`;
+      const grupo = porCañaveral.get(key) ?? [];
+      grupo.push(zafra);
+      porCañaveral.set(key, grupo);
+    }
 
+    const pendientes: CañaveralPendienteZafra[] = [];
     for (const cañaveral of cañaverales) {
-      const zafrias = await zafraService.getZafrias(
-        uid,
-        prodId,
-        cañaveral.estId,
-        cañaveral.loteId,
-        cañaveral.id
-      );
+      const zafrias =
+        porCañaveral.get(`${cañaveral.estId}/${cañaveral.loteId}/${cañaveral.id}`) ?? [];
       const tienePeriodo = zafrias.some((z) => getZafraPeriodo(z) === periodo);
       if (!tienePeriodo) {
         pendientes.push({
@@ -430,8 +453,8 @@ export const zafraService = {
     prodId: string,
     filtro?: (zafra: Zafra) => boolean
   ): Promise<ZafraConContexto[]> => {
-    const { cañaverales } = await estructuraService.cargarArbol(uid, prodId);
-    return zafraService.zafrasDeCañaverales(uid, prodId, cañaverales, filtro);
+    const todas = await cargarTodasLasZafras(uid, prodId);
+    return filtro ? todas.filter(filtro) : todas;
   },
 
   agregarCostosDesdeTareas: async (

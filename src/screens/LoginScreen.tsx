@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Navigate } from 'react-router-dom';
-import { LogIn, Wheat, Chrome } from 'lucide-react';
+import { LogIn, Chrome } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth';
 import { LoadingSpinner } from '../components/LoadingSpinner';
 import { validarLogin } from '../lib/validarLogin';
@@ -64,16 +64,10 @@ export const LoginScreen: React.FC = () => {
 
       <div className="w-full max-w-md relative z-10">
         {/* Header */}
-        <div className="text-center mb-8 animate-fade-in">
-          <div className="inline-flex items-center justify-center w-20 h-20 bg-primary rounded-2xl mb-4 shadow-lg shadow-primary/20">
-            <Wheat className="w-10 h-10 text-accent" strokeWidth={2.5} />
-          </div>
-          <h1 className="text-4xl font-bold text-white mb-2 tracking-tight">
-            Cana<span className="text-accent">-Data</span>
-          </h1>
-          <p className="text-gray-400 text-sm font-light">
-            Gestión Profesional de Caña de Azúcar
-          </p>
+        <div className="mb-8 text-center animate-fade-in">
+          <img src="/brand/iso.png" alt="" className="mx-auto h-20 w-20" />
+          <p className="mt-5 text-lg font-medium tracking-wide text-white">Cana Data</p>
+          <p className="mt-1 text-sm font-light text-gray-500">Gestión de caña de azúcar</p>
         </div>
 
         {/* Formulario */}
@@ -180,7 +174,7 @@ export const LoginScreen: React.FC = () => {
         {/* Footer */}
         <div className="mt-8 text-center text-gray-500 text-xs">
           <p>Versión 1.0.0 • PWA con soporte sin conexión</p>
-          <p className="mt-1">© 2026 Cana-Data · Fer del Pino</p>
+          <p className="mt-1">© 2026 Cana Data · Fer del Pino</p>
         </div>
       </div>
     </div>

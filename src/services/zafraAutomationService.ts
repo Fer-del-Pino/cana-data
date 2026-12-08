@@ -107,44 +107,42 @@ export const zafraAutomationService = {
     let omitidas = 0;
 
     const { cañaverales } = await estructuraService.cargarArbol(uid, prodId);
-    for (const cañaveral of cañaverales) {
-      if (cañaveral.activo === false) continue;
-
-      const zafrias = await zafraService.getZafrias(
-        uid,
-        prodId,
-        cañaveral.estId,
-        cañaveral.loteId,
-        cañaveral.id
-      );
-
-      if (zafrias.some((z) => z.estado === 'ABIERTA')) {
-        omitidas++;
-        continue;
-      }
-
-      const cerradas = zafrias.filter((z) => z.estado === 'CERRADA').length;
-      const periodo = cañaveralService.periodoZafraAAbrir(cañaveral, cerradas);
-
-      if (zafrias.some((z) => getZafraPeriodo(z) === periodo)) {
-        omitidas++;
-        continue;
-      }
-
-      try {
-        await zafraService.createZafra(
+    const activos = cañaverales.filter((cañaveral) => cañaveral.activo !== false);
+    const evaluaciones = await Promise.all(
+      activos.map(async (cañaveral) => ({
+        cañaveral,
+        zafrias: await zafraService.getZafrias(
           uid,
           prodId,
           cañaveral.estId,
           cañaveral.loteId,
-          cañaveral.id,
-          periodo
-        );
-        abiertas++;
-      } catch {
-        omitidas++;
-      }
-    }
+          cañaveral.id
+        ),
+      }))
+    );
+    const resultados = await Promise.all(
+      evaluaciones.map(async ({ cañaveral, zafrias }) => {
+        if (zafrias.some((z) => z.estado === 'ABIERTA')) return 'omitida' as const;
+        const cerradas = zafrias.filter((z) => z.estado === 'CERRADA').length;
+        const periodo = cañaveralService.periodoZafraAAbrir(cañaveral, cerradas);
+        if (zafrias.some((z) => getZafraPeriodo(z) === periodo)) return 'omitida' as const;
+        try {
+          await zafraService.createZafra(
+            uid,
+            prodId,
+            cañaveral.estId,
+            cañaveral.loteId,
+            cañaveral.id,
+            periodo
+          );
+          return 'abierta' as const;
+        } catch {
+          return 'omitida' as const;
+        }
+      })
+    );
+    abiertas = resultados.filter((r) => r === 'abierta').length;
+    omitidas = resultados.filter((r) => r === 'omitida').length;
 
     await productorService.updateProductor(uid, prodId, {
       gestionZafra: { ...config, ultimaAperturaAutomatica: hoy },

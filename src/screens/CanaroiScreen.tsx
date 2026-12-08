@@ -241,21 +241,13 @@ export const CanaroiScreen: React.FC = () => {
         void cargarMercado();
 
         const todas = await zafraService.getTodasLasZafras(user.uid, prodId);
-        const opts: ZafraOpt[] = [];
-        for (const z of todas) {
-          const c = await cañaveralService.getCañaveral(
-            user.uid,
-            prodId,
-            z.estId,
-            z.loteId,
-            z.cañaveralId
-          );
+        const opts: ZafraOpt[] = todas.map((z) => {
           const periodo = getZafraPeriodo(z);
-          opts.push({
+          return {
             ...z,
-            label: `${periodo} · ${c?.nombre ?? '—'} · ${z.estado === 'ABIERTA' ? 'Abierta' : 'Cerrada'}`,
-          });
-        }
+            label: `${periodo} · ${z.cañaveralNombre} · ${z.estado === 'ABIERTA' ? 'Abierta' : 'Cerrada'}`,
+          };
+        });
         opts.sort((a, b) => getZafraPeriodo(b).localeCompare(getZafraPeriodo(a)));
         setZafrasOpts(opts);
 
@@ -1276,28 +1268,28 @@ export const CanaroiScreen: React.FC = () => {
                     <ResponsiveContainer width="100%" height="100%">
                       {chartTab === 'part' ? (
                         <BarChart data={chartData}>
-                          <CartesianGrid strokeDasharray="3 3" stroke="#374151" />
-                          <XAxis dataKey="x" stroke="#9CA3AF" fontSize={11} />
-                          <YAxis stroke="#9CA3AF" fontSize={11} />
+                          <CartesianGrid strokeDasharray="3 3" stroke="#314A3B" />
+                          <XAxis dataKey="x" stroke="#A3B5A6" fontSize={11} />
+                          <YAxis stroke="#A3B5A6" fontSize={11} />
                           <Tooltip
                             contentStyle={{
-                              background: '#111827',
-                              border: '1px solid #374151',
+                              background: '#0A0A0A',
+                              border: '1px solid #314A3B',
                             }}
                             formatter={(v: number) => [fmtArs(v), 'Margen']}
                             labelFormatter={(l) => `${chartXLabel}: ${l}`}
                           />
-                          <Bar dataKey="margen" fill="#F59E0B" radius={[4, 4, 0, 0]} />
+                          <Bar dataKey="margen" fill="#CFCB35" radius={[4, 4, 0, 0]} />
                         </BarChart>
                       ) : (
                         <LineChart data={chartData}>
-                          <CartesianGrid strokeDasharray="3 3" stroke="#374151" />
-                          <XAxis dataKey="x" stroke="#9CA3AF" fontSize={11} />
-                          <YAxis stroke="#9CA3AF" fontSize={11} />
+                          <CartesianGrid strokeDasharray="3 3" stroke="#314A3B" />
+                          <XAxis dataKey="x" stroke="#A3B5A6" fontSize={11} />
+                          <YAxis stroke="#A3B5A6" fontSize={11} />
                           <Tooltip
                             contentStyle={{
-                              background: '#111827',
-                              border: '1px solid #374151',
+                              background: '#0A0A0A',
+                              border: '1px solid #314A3B',
                             }}
                             formatter={(v: number) => [fmtArs(v), 'Margen']}
                             labelFormatter={(l) => `${chartXLabel}: ${l}`}
@@ -1305,21 +1297,21 @@ export const CanaroiScreen: React.FC = () => {
                           {chartTab === 'tch' && sensitivity.baseTch > 0 && (
                             <ReferenceLine
                               x={sensitivity.baseTch}
-                              stroke="#10B981"
+                              stroke="#8FB59A"
                               strokeDasharray="4 4"
                             />
                           )}
                           {chartTab === 'km' && (
                             <ReferenceLine
                               x={sensitivity.baseKm}
-                              stroke="#10B981"
+                              stroke="#8FB59A"
                               strokeDasharray="4 4"
                             />
                           )}
                           <Line
                             type="monotone"
                             dataKey="margen"
-                            stroke="#F59E0B"
+                            stroke="#CFCB35"
                             strokeWidth={2}
                             dot={{ r: 3 }}
                           />

@@ -313,40 +313,31 @@ export const ordenTrabajoService = {
   /** Zafras abiertas enriquecidas para multiselect de OT */
   listarZafrasAbiertasParaOT: async (uid: string, prodId: string) => {
     const abiertas = await zafraService.getZafrasAbiertas(uid, prodId);
-    const result: Array<{
-      estId: string;
-      loteId: string;
-      cañaveralId: string;
-      zafraId: string;
-      periodo: string;
-      label: string;
-      superficieHa: number;
-      loteNombre: string;
-      estNombre: string;
-    }> = [];
-
-    for (const z of abiertas) {
-      const [cañaveral, lote] = await Promise.all([
-        cañaveralService.getCañaveral(uid, prodId, z.estId, z.loteId, z.cañaveralId),
-        loteService.getLote(uid, prodId, z.estId, z.loteId),
-      ]);
-      if (!cañaveral) continue;
-      const periodo = getZafraPeriodo(z);
-      result.push({
-        estId: z.estId,
-        loteId: z.loteId,
-        cañaveralId: z.cañaveralId,
-        zafraId: z.id,
-        periodo,
-        label: labelZafra(periodo, cañaveral, lote?.nombre, {
-          superficieHa: cañaveral.superficieHa,
-        }),
-        superficieHa: cañaveral.superficieHa,
-        loteNombre: lote?.nombre ?? '',
-        estNombre: '',
-      });
-    }
-
-    return result.sort((a, b) => a.label.localeCompare(b.label));
+    return abiertas
+      .map((z) => {
+        const periodo = getZafraPeriodo(z);
+        return {
+          estId: z.estId,
+          loteId: z.loteId,
+          cañaveralId: z.cañaveralId,
+          zafraId: z.id,
+          periodo,
+          label: labelZafra(
+            periodo,
+            {
+              nombre: z.cañaveralNombre,
+              variedad: z.variedad,
+              edad: z.edad,
+              fechaPlantacion: z.fechaPlantacion,
+            },
+            z.loteNombre,
+            { superficieHa: z.superficieHa }
+          ),
+          superficieHa: z.superficieHa,
+          loteNombre: z.loteNombre,
+          estNombre: z.estNombre,
+        };
+      })
+      .sort((a, b) => a.label.localeCompare(b.label));
   },
 };

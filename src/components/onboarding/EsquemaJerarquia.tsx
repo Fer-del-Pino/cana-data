@@ -46,7 +46,7 @@ export const EsquemaJerarquia: React.FC = () => (
       <Nivel
         icon={<User className="h-5 w-5" />}
         titulo="Tu cuenta"
-        descripcion="Es tu acceso a Cana-Data. Podés tener varias empresas."
+        descripcion="Es tu acceso a Cana Data. Podés tener varias empresas."
       />
       <Nivel
         icon={<Building2 className="h-5 w-5" />}

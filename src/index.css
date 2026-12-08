@@ -4,21 +4,13 @@
 
 /* Configuración de fuentes con números tabulares */
 @layer base {
-  @font-face {
-    font-family: 'Inter';
-    font-style: normal;
-    font-weight: 100 900;
-    font-display: swap;
-    src: url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
-  }
-
   * {
     @apply border-gray-850;
   }
 
   body {
     @apply bg-background text-white;
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-family: 'Roboto', system-ui, -apple-system, sans-serif;
     font-feature-settings: 'tnum' 1; /* Números tabulares por defecto */
   }
 
@@ -139,10 +131,10 @@
 
 @keyframes pulseGlow {
   0%, 100% {
-    box-shadow: 0 0 5px rgba(212, 175, 55, 0.3);
+    box-shadow: 0 0 5px rgba(207, 203, 53, 0.3);
   }
   50% {
-    box-shadow: 0 0 20px rgba(212, 175, 55, 0.6);
+    box-shadow: 0 0 20px rgba(207, 203, 53, 0.6);
   }
 }
 

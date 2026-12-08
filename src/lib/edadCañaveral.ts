@@ -66,7 +66,7 @@ export function periodoMasAnios(periodo: string, anios: number): string {
 }
 
 /**
- * Ciclos de cosecha previos a Cana-Data + zafras CERRADA en la app.
+ * Ciclos de cosecha previos a Cana Data + zafras CERRADA en la app.
  * edad = f(ciclosEfectivos).
  */
 export function ciclosEfectivos(ciclosPrevios: number, cerradasEnApp: number): number {
@@ -107,7 +107,7 @@ export const zafrasCerradasDesdePlantacion = ciclosPreviosDesdePlantacion;
 
 /**
  * Docs legacy sin `ciclosPrevios`: se infiere como edad actual − cerradas en app.
- * Así un SOCA_2 sin zafras en Cana-Data conserva 2 ciclos previos.
+ * Así un SOCA_2 sin zafras en Cana Data conserva 2 ciclos previos.
  */
 export function resolverCiclosPrevios(
   cañaveral: { edad: EdadCañaveral; ciclosPrevios?: number },
@@ -139,7 +139,7 @@ export function periodoZafraEsperado(
 export interface ValidacionEdadParams {
   fechaPlantacion: Date;
   edad: EdadCañaveral;
-  /** Cosechas previas a Cana-Data (persistidas o inferidas) */
+  /** Cosechas previas a Cana Data (persistidas o inferidas) */
   ciclosPrevios: number;
   /** Documentos de zafra CERRADA en Firestore */
   cerradasEnApp: number;
@@ -196,7 +196,7 @@ export function validarCoherenciaEdad(params: ValidacionEdadParams): string | nu
   const edadNum = edadANumero(edad);
 
   if (edadNum !== efectivos) {
-    return `La edad (${EDAD_CAÑAVERAL_LABELS[edad]}) no coincide con los ciclos efectivos (${efectivos}: ${ciclosPrevios} previos a Cana-Data + ${cerradasEnApp} zafra${cerradasEnApp === 1 ? '' : 's'} cerrada${cerradasEnApp === 1 ? '' : 's'} en la app).`;
+    return `La edad (${EDAD_CAÑAVERAL_LABELS[edad]}) no coincide con los ciclos efectivos (${efectivos}: ${ciclosPrevios} previos a Cana Data + ${cerradasEnApp} zafra${cerradasEnApp === 1 ? '' : 's'} cerrada${cerradasEnApp === 1 ? '' : 's'} en la app).`;
   }
 
   if (exigirCoherenciaPlantacion) {

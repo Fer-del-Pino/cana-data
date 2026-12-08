@@ -51,9 +51,9 @@ interface MapaPoligonoProps {
 }
 
 const COLORES = {
-  ESTABLECIMIENTO: '#38bdf8',
-  LOTE: '#9ca3af',
-  CAÑAVERAL: ['#22c55e', '#3b82f6', '#f59e0b', '#a855f7', '#ef4444', '#14b8a6'],
+  ESTABLECIMIENTO: '#CFCB35',
+  LOTE: '#728469',
+  CAÑAVERAL: ['#CFCB35', '#8FB59A', '#ADB12A', '#E7E4C4', '#728469', '#A3B5A6'],
 };
 
 const FitBounds: React.FC<{ positions: [number, number][][] }> = ({ positions }) => {
@@ -148,7 +148,7 @@ export const MapaPoligono: React.FC<MapaPoligonoProps> = ({
           zoom={14}
           scrollWheelZoom={scrollWheelZoom}
           className="h-full w-full z-0"
-          style={{ background: '#1a1a2e' }}
+          style={{ background: '#0A0A0A' }}
         >
           <TileLayer attribution={tilePrimary.attribution} url={tilePrimary.url} />
           {estilo === 'satelite' && (

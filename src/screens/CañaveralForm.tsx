@@ -552,7 +552,7 @@ export const CañaveralForm: React.FC = () => {
                     {esEdicion
                       ? `Se actualiza al cerrar cada zafra · período ${periodoActual}`
                       : ciclosPrevios > 0
-                        ? `Según plantación vs período ${periodoActual}. La primera zafra en Cana-Data arranca en esta edad.`
+                        ? `Según plantación vs período ${periodoActual}. La primera zafra en Cana Data arranca en esta edad.`
                         : `Plantación del período actual · avanza al cerrar cada zafra`}
                   </p>
                 </div>

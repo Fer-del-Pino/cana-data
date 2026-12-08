@@ -22,26 +22,8 @@ const navLinkClass = ({ isActive }: { isActive: boolean }) =>
       : 'text-gray-400 hover:text-white hover:bg-gray-850'
   }`;
 
-const WheatIcon: React.FC<{ className?: string }> = ({ className }) => (
-  <svg
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth={2}
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    className={className}
-  >
-    <path d="M12 2v20" />
-    <path d="M8 6c-1 0-2 1-2 2v2c0 1 1 2 2 2 1 0 2-1 2-2V8c0-1-1-2-2-2z" />
-    <path d="M16 6c1 0 2 1 2 2v2c0 1-1 2-2 2-1 0-2-1-2-2V8c0-1 1-2 2-2z" />
-    <path d="M8 14c-1 0-2 1-2 2v2c0 1 1 2 2 2 1 0 2-1 2-2v-2c0-1-1-2-2-2z" />
-    <path d="M16 14c1 0 2 1 2 2v2c0 1-1 2-2 2-1 0-2-1-2-2v-2c0-1 1-2 2-2z" />
-  </svg>
-);
-
 export const AppShell: React.FC = () => {
-  const { user, signOut } = useAuth();
+  const { signOut } = useAuth();
   const navigate = useNavigate();
   const { prodId: prodIdParam } = useParams<{ prodId?: string }>();
   const activeProdId = prodIdParam ?? getStoredProdId();
@@ -56,15 +38,11 @@ export const AppShell: React.FC = () => {
   return (
     <div className="min-h-screen bg-background">
       <aside className="fixed left-0 top-0 z-40 flex h-screen w-60 flex-col border-r border-gray-850 bg-surface">
-        <div className="flex items-center gap-3 border-b border-gray-850 px-5 py-5">
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary">
-            <WheatIcon className="h-6 w-6 text-accent" />
-          </div>
-          <div>
-            <h1 className="text-lg font-bold text-white">
-              Cana<span className="text-accent">-Data</span>
-            </h1>
-            <p className="truncate text-xs text-gray-400">{user?.nombre}</p>
+        <div className="flex items-center gap-3 border-b border-gray-850 px-4 py-4">
+          <img src="/brand/iso.png" alt="" className="h-11 w-11 shrink-0" />
+          <div className="min-w-0">
+            <p className="text-sm font-medium tracking-wide text-white">Cana Data</p>
+            <p className="truncate text-xs text-gray-400">Fer del Pino</p>
           </div>
         </div>
 
@@ -108,7 +86,6 @@ export const AppShell: React.FC = () => {
         </nav>
 
         <div className="border-t border-gray-850 p-3">
-          <p className="mb-2 px-4 text-xs text-gray-500">Fer del Pino</p>
           <button
             onClick={handleSignOut}
             className="flex w-full items-center gap-3 rounded-lg px-4 py-2.5 text-sm font-medium text-gray-400 transition-colors hover:bg-gray-850 hover:text-white"

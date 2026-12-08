@@ -41,7 +41,7 @@ export const mensajes = {
     errorCrear: 'Error al crear la empresa.',
     noEncontrada: 'Empresa no encontrada.',
     guia: {
-      titulo: 'Guía de Cana-Data',
+      titulo: 'Guía de Cana Data',
       subtitulo: 'Repasá cómo está organizada la app',
       botonSidebar: 'Guía',
       botonRecorrer: 'Recorrer la guía',
@@ -186,13 +186,13 @@ export const mensajes = {
     edadNoEditable:
       'La edad del cañaveral no se edita manualmente. Se calcula desde la plantación y avanza al cerrar cada zafra.',
     plantacionNoEditableConZafras:
-      'No se puede cambiar la fecha de plantación si el cañaveral ya tiene zafras en Cana-Data.',
+      'No se puede cambiar la fecha de plantación si el cañaveral ya tiene zafras en Cana Data.',
     edadDesincronizada: (esperada: string, actual: string) =>
       `La edad del cañaveral está desincronizada. Debería ser ${esperada}, pero figura ${actual}. Revisá la plantación y las zafras cerradas.`,
     zafraPeriodoIncorrecto: (esperado: string, recibido: string) =>
-      `El período de zafra debe ser ${esperado} (1 zafra por año desde la plantación, contando ciclos previos a Cana-Data). Recibido: ${recibido}.`,
+      `El período de zafra debe ser ${esperado} (1 zafra por año desde la plantación, contando ciclos previos a Cana Data). Recibido: ${recibido}.`,
     edadSincronizada: (label: string) =>
-      `Edad actualizada a ${label} según plantación y zafras en Cana-Data.`,
+      `Edad actualizada a ${label} según plantación y zafras en Cana Data.`,
     edadNoReparable:
       'No se pudo sincronizar la edad: revisá la fecha de plantación y el historial de zafras.',
   },

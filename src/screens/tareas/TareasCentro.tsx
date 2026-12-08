@@ -26,7 +26,6 @@ import { ordenTrabajoService } from '../../services/ordenTrabajoService';
 import { zafraService, getZafraPeriodo, ZafraConContexto } from '../../services/zafraService';
 import { estructuraService } from '../../services/estructuraService';
 import { establecimientoService } from '../../services/establecimientoService';
-import { loteService } from '../../services/loteService';
 import { calcularCostoTarea } from '../../lib/calcularCostoTarea';
 import {
   CATEGORIAS_TAREA,
@@ -124,7 +123,7 @@ export const TareasCentro: React.FC = () => {
     try {
       setLoading(true);
       setErrorCarga(null);
-      const [tz, tc, ests, pls, zAb, cañs, ots] = await Promise.all([
+      const [tz, tc, ests, pls, zAb, cañs, ots, lotesAll] = await Promise.all([
         tareasListadoService.getTodasTareasZafra(user.uid, prodId),
         tareasListadoService.getTodasTareasCañaveral(user.uid, prodId),
         establecimientoService.getEstablecimientos(user.uid, prodId),
@@ -132,13 +131,8 @@ export const TareasCentro: React.FC = () => {
         zafraService.getZafrasAbiertas(user.uid, prodId),
         estructuraService.getCañaveralesConContexto(user.uid, prodId),
         ordenTrabajoService.listar(user.uid, prodId),
+        estructuraService.getLotesConEstablecimiento(user.uid, prodId),
       ]);
-
-      const lotesAll: Lote[] = [];
-      for (const est of ests) {
-        const lotesEst = await loteService.getLotesByEstablecimiento(user.uid, prodId, est.id);
-        lotesAll.push(...lotesEst);
-      }
 
       const zafrasEnriquecidas = zAb.map((z) => {
         const periodo = getZafraPeriodo(z);

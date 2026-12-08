@@ -8,22 +8,24 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Paleta Prusiana
-        background: '#0B0D10',
-        primary: '#002A5C',
-        accent: '#D4AF37',
-        surface: '#15191F',
+        // Manual de marca CEPA + negro azabache
+        azabache: '#0A0A0A',
+        background: '#0A0A0A',
+        primary: '#314A3B',
+        accent: '#CFCB35',
+        surface: '#1C2B24',
+        sage: '#728469',
+        leaf: '#ADB12A',
         // Semántica
-        success: '#238636',
-        danger: '#CF222E',
-        // Escala de grises táctica
+        success: '#8FB59A',
+        danger: '#E07A6A',
         gray: {
-          850: '#1A1F26',
-          900: '#0F1419',
+          850: '#314A3B',
+          900: '#0A0A0A',
         }
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
+        sans: ['Roboto', 'system-ui', 'sans-serif'],
       },
       fontFeatureSettings: {
         'tnum': '"tnum"', // Tabular numbers para cifras
@@ -43,8 +45,8 @@ export default {
           '100%': { transform: 'translateY(0)', opacity: '1' },
         },
         pulseGlow: {
-          '0%, 100%': { boxShadow: '0 0 5px rgba(212, 175, 55, 0.3)' },
-          '50%': { boxShadow: '0 0 20px rgba(212, 175, 55, 0.6)' },
+          '0%, 100%': { boxShadow: '0 0 5px rgba(207, 203, 53, 0.3)' },
+          '50%': { boxShadow: '0 0 20px rgba(207, 203, 53, 0.6)' },
         },
       },
       gridTemplateColumns: {

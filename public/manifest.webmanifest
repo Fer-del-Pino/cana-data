@@ -1,23 +1,17 @@
 {
-  "name": "Cana-Data - Gestión de Caña de Azúcar",
-  "short_name": "Cana-Data",
+  "name": "Cana Data - Gestión de Caña de Azúcar",
+  "short_name": "Cana Data",
   "description": "PWA desktop-first para gestión de establecimientos, lotes, zafras y tareas de caña de azúcar",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0B0D10",
-  "theme_color": "#002A5C",
+  "background_color": "#0A0A0A",
+  "theme_color": "#314A3B",
   "orientation": "any",
   "scope": "/",
   "lang": "es",
   "dir": "ltr",
   "categories": ["business", "productivity"],
   "icons": [
-    {
-      "src": "/icons/icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    },
     {
       "src": "/icons/icon-192.png",
       "sizes": "192x192",

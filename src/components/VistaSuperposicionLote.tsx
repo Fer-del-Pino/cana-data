@@ -61,7 +61,7 @@ export const VistaSuperposicionLote: React.FC<VistaSuperposicionLoteProps> = ({
                 className="h-2.5 w-2.5 rounded-sm"
                 style={{
                   backgroundColor:
-                    ['#22c55e', '#3b82f6', '#f59e0b', '#a855f7', '#ef4444'][idx % 5],
+                    ['#CFCB35', '#8FB59A', '#ADB12A', '#E7E4C4', '#728469'][idx % 5],
                 }}
               />
               {c.nombre} · {c.variedad} · {c.superficieHa.toFixed(1)} ha
