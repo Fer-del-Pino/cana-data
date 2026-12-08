@@ -9,6 +9,7 @@ import { rutas } from '../../lib/rutas';
 import { mensajeError, mensajes } from '../../lib/mensajes';
 import { Establecimiento } from '../../types';
 import { LoadingSpinner } from '../../components/LoadingSpinner';
+import { ErrorAviso } from '../../components/ErrorAviso';
 import { EstructuraPageHeader } from '../../components/EstructuraPageHeader';
 
 export const EstablecimientosLista: React.FC = () => {
@@ -23,6 +24,7 @@ export const EstablecimientosLista: React.FC = () => {
     if (!user || !prodId) return;
     try {
       setLoading(true);
+      setError(null);
       setLista(await establecimientoService.getEstablecimientos(user.uid, prodId));
     } catch (err) {
       setError(mensajeError(err, mensajes.pantallas.errorCargarEstablecimientos));
@@ -74,7 +76,11 @@ export const EstablecimientosLista: React.FC = () => {
         crearLabel="Crear establecimiento"
       />
 
-      {error && <p className="mb-4 text-sm text-danger">{error}</p>}
+      {error && (
+        <div className="mb-4">
+          <ErrorAviso mensaje={error} onRetry={load} />
+        </div>
+      )}
 
       {loading ? (
         <LoadingSpinner className="py-20" />

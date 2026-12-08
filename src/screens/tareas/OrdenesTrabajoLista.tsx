@@ -8,6 +8,7 @@ import { rutas } from '../../lib/rutas';
 import { mensajeError, mensajes } from '../../lib/mensajes';
 import { OrdenTrabajo } from '../../types';
 import { LoadingSpinner } from '../../components/LoadingSpinner';
+import { ErrorAviso } from '../../components/ErrorAviso';
 import { EstructuraPageHeader } from '../../components/EstructuraPageHeader';
 
 const estadoOtClass: Record<OrdenTrabajo['estado'], string> = {
@@ -22,6 +23,7 @@ export const OrdenesTrabajoLista: React.FC = () => {
   const [lista, setLista] = useState<OrdenTrabajo[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [reintento, setReintento] = useState(0);
 
   useEffect(() => {
     const load = async () => {
@@ -37,7 +39,7 @@ export const OrdenesTrabajoLista: React.FC = () => {
       }
     };
     load();
-  }, [user, prodId]);
+  }, [user, prodId, reintento]);
 
   if (loadingProductor) return <LoadingSpinner className="py-20" />;
   if (!prodId) return <Navigate to={rutas.productores()} replace />;
@@ -59,7 +61,11 @@ export const OrdenesTrabajoLista: React.FC = () => {
         fecha y responsable. Cada tarea sigue contando costos en su zafra.
       </p>
 
-      {error && <p className="mb-4 text-sm text-danger">{error}</p>}
+      {error && (
+        <div className="mb-4">
+          <ErrorAviso mensaje={error} onRetry={() => setReintento((n) => n + 1)} />
+        </div>
+      )}
 
       {loading ? (
         <LoadingSpinner className="py-20" />

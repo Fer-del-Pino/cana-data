@@ -31,6 +31,7 @@ import { Download } from 'lucide-react';
 import { rutas } from '../lib/rutas';
 import { mensajeError, mensajes } from '../lib/mensajes';
 import { LoadingSpinner } from '../components/LoadingSpinner';
+import { ErrorAviso } from '../components/ErrorAviso';
 
 const CHART_COLORS = ['#F59E0B', '#10B981', '#3B82F6', '#8B5CF6', '#EF4444', '#06B6D4'];
 
@@ -65,12 +66,14 @@ export const DatosProductor: React.FC = () => {
   const [estId, setEstId] = useState('');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [reintento, setReintento] = useState(0);
 
   useEffect(() => {
     const load = async () => {
       if (!user || !prodId) return;
       try {
         setLoading(true);
+        setError(null);
         const [data, ests] = await Promise.all([
           datosProductorService.getResumen(user.uid, prodId, estId || undefined),
           establecimientoService.getEstablecimientos(user.uid, prodId),
@@ -84,7 +87,7 @@ export const DatosProductor: React.FC = () => {
       }
     };
     load();
-  }, [user, prodId, estId]);
+  }, [user, prodId, estId, reintento]);
 
   const exportarCsv = () => {
     if (!kpi) return;
@@ -145,7 +148,11 @@ export const DatosProductor: React.FC = () => {
         </div>
       </div>
 
-      {error && <p className="mb-4 text-sm text-danger">{error}</p>}
+      {error && (
+        <div className="mb-4">
+          <ErrorAviso mensaje={error} onRetry={() => setReintento((n) => n + 1)} />
+        </div>
+      )}
 
       {loading ? (
         <LoadingSpinner className="py-20" />

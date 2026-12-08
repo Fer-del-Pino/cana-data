@@ -10,6 +10,7 @@ import { labelCañaveral } from '../../lib/nombreCañaveral';
 import { rutas } from '../../lib/rutas';
 import { mensajeError, mensajes } from '../../lib/mensajes';
 import { LoadingSpinner } from '../../components/LoadingSpinner';
+import { ErrorAviso } from '../../components/ErrorAviso';
 import { EstructuraPageHeader } from '../../components/EstructuraPageHeader';
 
 export const CañaveralesLista: React.FC = () => {
@@ -87,7 +88,11 @@ export const CañaveralesLista: React.FC = () => {
         crearLabel="Crear cañaveral"
       />
 
-      {error && <p className="mb-4 text-sm text-danger">{error}</p>}
+      {error && (
+        <div className="mb-4">
+          <ErrorAviso mensaje={error} onRetry={load} />
+        </div>
+      )}
 
       {loading ? (
         <LoadingSpinner className="py-20" />

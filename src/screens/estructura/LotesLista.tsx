@@ -8,6 +8,7 @@ import { papeleraService } from '../../services/papeleraService';
 import { rutas } from '../../lib/rutas';
 import { mensajeError, mensajes } from '../../lib/mensajes';
 import { LoadingSpinner } from '../../components/LoadingSpinner';
+import { ErrorAviso } from '../../components/ErrorAviso';
 import { EstructuraPageHeader } from '../../components/EstructuraPageHeader';
 
 export const LotesLista: React.FC = () => {
@@ -22,6 +23,7 @@ export const LotesLista: React.FC = () => {
     if (!user || !prodId) return;
     try {
       setLoading(true);
+      setError(null);
       setLotes(await estructuraService.getLotesConEstablecimiento(user.uid, prodId));
     } catch (err) {
       setError(mensajeError(err, mensajes.pantallas.errorCargarLote));
@@ -73,7 +75,11 @@ export const LotesLista: React.FC = () => {
         crearLabel="Crear lote"
       />
 
-      {error && <p className="mb-4 text-sm text-danger">{error}</p>}
+      {error && (
+        <div className="mb-4">
+          <ErrorAviso mensaje={error} onRetry={load} />
+        </div>
+      )}
 
       {loading ? (
         <LoadingSpinner className="py-20" />
