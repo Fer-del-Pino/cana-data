@@ -12,6 +12,7 @@ import { rutas } from '../lib/rutas';
 import { mensajeError, mensajes } from '../lib/mensajes';
 import { Lote, Establecimiento, CañaveralMVP } from '../types';
 import { LoadingSpinner } from '../components/LoadingSpinner';
+import { ErrorAviso } from '../components/ErrorAviso';
 import { Breadcrumb, breadcrumbProductor } from '../components/Breadcrumb';
 import { VistaSuperposicionLote } from '../components/VistaSuperposicionLote';
 
@@ -25,6 +26,8 @@ export const LoteDetail: React.FC = () => {
   const [cañaverales, setCañaverales] = useState<CañaveralMVP[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [errorCarga, setErrorCarga] = useState<string | null>(null);
+  const [reintento, setReintento] = useState(0);
   const [eliminando, setEliminando] = useState(false);
 
   useEffect(() => {
@@ -33,7 +36,7 @@ export const LoteDetail: React.FC = () => {
 
       try {
         setLoading(true);
-        setError(null);
+        setErrorCarga(null);
 
         const [loteData, estData, cañaveralesData] = await Promise.all([
           loteService.syncDisponibilidad(user.uid, prodId, estId, loteId),
@@ -42,7 +45,7 @@ export const LoteDetail: React.FC = () => {
         ]);
 
         if (!loteData) {
-          setError('Lote no encontrado');
+          setErrorCarga('Lote no encontrado');
           return;
         }
 
@@ -50,14 +53,14 @@ export const LoteDetail: React.FC = () => {
         setEstablecimiento(estData);
         setCañaverales(cañaveralesData);
       } catch (err) {
-        setError(mensajeError(err, mensajes.pantallas.errorCargarLote));
+        setErrorCarga(mensajeError(err, mensajes.pantallas.errorCargarLote));
       } finally {
         setLoading(false);
       }
     };
 
     load();
-  }, [user, prodId, estId, loteId]);
+  }, [user, prodId, estId, loteId, reintento]);
 
   if (loadingProductor) {
     return <LoadingSpinner className="py-20" />;
@@ -71,13 +74,18 @@ export const LoteDetail: React.FC = () => {
     return <LoadingSpinner className="py-20" />;
   }
 
-  if (error || !lote) {
+  if (errorCarga || !lote) {
     return (
-      <div className="py-20 text-center">
-        <p className="mb-4 text-gray-400">{error || 'Lote no encontrado'}</p>
-        <Link to={rutas.lotesLista(prodId)} className="btn-primary inline-flex">
-          Volver a lotes
-        </Link>
+      <div className="space-y-4 py-20">
+        <ErrorAviso
+          mensaje={errorCarga || 'Lote no encontrado'}
+          onRetry={errorCarga ? () => setReintento((n) => n + 1) : undefined}
+        />
+        <div className="text-center">
+          <Link to={rutas.lotesLista(prodId)} className="btn-secondary inline-flex">
+            Volver a lotes
+          </Link>
+        </div>
       </div>
     );
   }
@@ -97,6 +105,12 @@ export const LoteDetail: React.FC = () => {
           { label: lote.nombre },
         ]}
       />
+
+      {error && (
+        <div className="mb-4 rounded-lg border border-danger/30 bg-danger/10 px-4 py-3 text-sm text-danger">
+          {error}
+        </div>
+      )}
 
       <div className="mb-8 flex flex-wrap items-start justify-between gap-4">
         <div>

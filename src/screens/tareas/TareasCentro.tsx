@@ -47,6 +47,7 @@ import {
   TipoTareaCañaveral,
 } from '../../types';
 import { LoadingSpinner } from '../../components/LoadingSpinner';
+import { ErrorAviso } from '../../components/ErrorAviso';
 import { EstructuraPageHeader } from '../../components/EstructuraPageHeader';
 import { EsquemaTareas } from '../../components/onboarding/EsquemaTareas';
 import { FiltrosTareasPanel } from '../../components/FiltrosTareasPanel';
@@ -72,6 +73,7 @@ export const TareasCentro: React.FC = () => {
   const [filtros, setFiltros] = useState<FiltrosTareas>({});
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [errorCarga, setErrorCarga] = useState<string | null>(null);
   const [accionando, setAccionando] = useState<string | null>(null);
 
   const [mostrarCrear, setMostrarCrear] = useState(false);
@@ -122,7 +124,7 @@ export const TareasCentro: React.FC = () => {
     if (!user || !prodId) return;
     try {
       setLoading(true);
-      setError(null);
+      setErrorCarga(null);
       const [tz, tc, ests, pls, zAb, cañs, ots] = await Promise.all([
         tareasListadoService.getTodasTareasZafra(user.uid, prodId),
         tareasListadoService.getTodasTareasCañaveral(user.uid, prodId),
@@ -166,7 +168,7 @@ export const TareasCentro: React.FC = () => {
       setCañaverales(cañs);
       setOtCatalogo(ots.map((o) => ({ id: o.id, codigo: o.codigo, titulo: o.titulo })));
     } catch (err) {
-      setError(mensajeError(err, mensajes.generico.errorCargar));
+      setErrorCarga(mensajeError(err, mensajes.generico.errorCargar));
     } finally {
       setLoading(false);
     }
@@ -488,6 +490,12 @@ export const TareasCentro: React.FC = () => {
           {mostrarCrear ? 'Cancelar' : mensajes.tareas.crearEnCentro}
         </button>
       </div>
+
+      {errorCarga && (
+        <div className="mb-4">
+          <ErrorAviso mensaje={errorCarga} onRetry={cargar} />
+        </div>
+      )}
 
       {error && <p className="mb-4 text-sm text-danger">{error}</p>}
 

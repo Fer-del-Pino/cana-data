@@ -16,6 +16,7 @@ import { getGestionZafra, labelModoGestionZafra } from '../lib/gestionZafra';
 import { rutas } from '../lib/rutas';
 import { mensajeError, mensajes } from '../lib/mensajes';
 import { LoadingSpinner } from '../components/LoadingSpinner';
+import { ErrorAviso } from '../components/ErrorAviso';
 
 export const Zafras: React.FC = () => {
   const { user } = useAuth();
@@ -31,6 +32,8 @@ export const Zafras: React.FC = () => {
   const [filtro, setFiltro] = useState<'todas' | 'abiertas' | 'cerradas'>('todas');
   const [abriendoId, setAbriendoId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [errorCarga, setErrorCarga] = useState<string | null>(null);
+  const [reintento, setReintento] = useState(0);
 
   const reload = async () => {
     if (!user || !prodId) return;
@@ -53,18 +56,17 @@ export const Zafras: React.FC = () => {
 
       try {
         setLoading(true);
-        setError(null);
+        setErrorCarga(null);
         await reload();
       } catch (err) {
-        console.error('Error cargando zafras:', err);
-        setError(mensajeError(err, mensajes.pantallas.errorCargarZafras));
+        setErrorCarga(mensajeError(err, mensajes.pantallas.errorCargarZafras));
       } finally {
         setLoading(false);
       }
     };
 
     load();
-  }, [user, prodId, periodoActual]);
+  }, [user, prodId, periodoActual, reintento]);
 
   if (loadingProductor) {
     return <LoadingSpinner className="py-20" />;
@@ -156,6 +158,12 @@ export const Zafras: React.FC = () => {
           <p className="font-mono text-2xl font-bold text-gray-300">{cerradas}</p>
         </div>
       </div>
+
+      {errorCarga && (
+        <div className="mb-6">
+          <ErrorAviso mensaje={errorCarga} onRetry={() => setReintento((n) => n + 1)} />
+        </div>
+      )}
 
       {error && (
         <div className="mb-6 flex items-start gap-3 rounded-xl border border-danger/30 bg-danger/10 p-4">

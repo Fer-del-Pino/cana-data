@@ -6,6 +6,7 @@ import {
   Navigate,
   Outlet,
   useLocation,
+  useParams,
 } from 'react-router-dom';
 import { useAuth, AuthProvider } from './hooks/useAuth';
 import { ProductorProvider, getStoredProdId } from './contexts/ProductorContext';
@@ -42,10 +43,6 @@ import { PlantillasTareas } from './screens/PlantillasTareas';
 import { TareaForm } from './screens/TareaForm';
 import { TareaDetail } from './screens/TareaDetail';
 import { TareaCañaveralForm } from './screens/tareas/TareaCañaveralForm';
-import { TareasCañaveralLista } from './screens/tareas/TareasCañaveralLista';
-import { TareasZafraLista } from './screens/tareas/TareasZafraLista';
-import { SeleccionarCañaveralTarea } from './screens/tareas/SeleccionarCañaveralTarea';
-import { SeleccionarZafraTarea } from './screens/tareas/SeleccionarZafraTarea';
 import { TareasCentro } from './screens/tareas/TareasCentro';
 import { OrdenesTrabajoLista } from './screens/tareas/OrdenesTrabajoLista';
 import { OrdenTrabajoNueva } from './screens/tareas/OrdenTrabajoNueva';
@@ -79,6 +76,11 @@ const HomeRedirect: React.FC = () => {
     return <Navigate to={rutas.inicio(stored)} replace />;
   }
   return <Navigate to={rutas.productores()} replace />;
+};
+
+const RedirectTareas: React.FC = () => {
+  const { prodId } = useParams<{ prodId: string }>();
+  return <Navigate to={prodId ? rutas.tareasCentro(prodId) : '/'} replace />;
 };
 
 /** /estructura/cañaverales → /estructura/canaverales (sin ñ) */
@@ -184,10 +186,10 @@ function App() {
                 <Route path="tareas/ordenes" element={<OrdenesTrabajoLista />} />
                 <Route path="tareas/ordenes/nueva" element={<OrdenTrabajoNueva />} />
                 <Route path="tareas/ordenes/:otId" element={<OrdenTrabajoDetail />} />
-                <Route path="tareas/canaveral/nueva" element={<SeleccionarCañaveralTarea />} />
-                <Route path="tareas/canaveral" element={<TareasCañaveralLista />} />
-                <Route path="tareas/zafra/nueva" element={<SeleccionarZafraTarea />} />
-                <Route path="tareas/zafra" element={<TareasZafraLista />} />
+                <Route path="tareas/canaveral/nueva" element={<RedirectTareas />} />
+                <Route path="tareas/canaveral" element={<RedirectTareas />} />
+                <Route path="tareas/zafra/nueva" element={<RedirectTareas />} />
+                <Route path="tareas/zafra" element={<RedirectTareas />} />
                 <Route path="datos" element={<DatosProductor />} />
 
                 <Route path="zafras" element={<Zafras />} />

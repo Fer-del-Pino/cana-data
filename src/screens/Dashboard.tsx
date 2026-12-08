@@ -17,6 +17,7 @@ import { getPeriodoZafraActual } from '../lib/periodoZafra';
 import { mensajeError, mensajes } from '../lib/mensajes';
 import { rutas } from '../lib/rutas';
 import { LoadingSpinner } from '../components/LoadingSpinner';
+import { ErrorAviso } from '../components/ErrorAviso';
 import { MapaPoligono } from '../components/MapaPoligono';
 
 export const Dashboard: React.FC = () => {
@@ -33,7 +34,6 @@ export const Dashboard: React.FC = () => {
   const [mapa, setMapa] = useState<DatosMapaEmpresa | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [reintento, setReintento] = useState(0);
   const [mostrarEst, setMostrarEst] = useState(true);
   const [mostrarLotes, setMostrarLotes] = useState(true);
   const [mostrarCanas, setMostrarCanas] = useState(true);
@@ -67,7 +67,7 @@ export const Dashboard: React.FC = () => {
 
   useEffect(() => {
     cargar();
-  }, [cargar, reintento]);
+  }, [cargar]);
 
   const capasVisibles = useMemo(() => {
     if (!mapa) return [];
@@ -90,18 +90,7 @@ export const Dashboard: React.FC = () => {
         </p>
       </div>
 
-      {error && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-danger/40 bg-danger/10 px-4 py-3">
-          <p className="text-sm text-white">{error}</p>
-          <button
-            type="button"
-            onClick={() => setReintento((n) => n + 1)}
-            className="btn-primary"
-          >
-            Reintentar
-          </button>
-        </div>
-      )}
+      {error && <ErrorAviso mensaje={error} onRetry={cargar} />}
 
       {/* KPIs — un solo clic a la lista del menú */}
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">

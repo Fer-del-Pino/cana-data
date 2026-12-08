@@ -15,6 +15,7 @@ import { rutas } from '../lib/rutas';
 import { mensajeError, mensajes } from '../lib/mensajes';
 import { CañaveralMVP, TareaZafra, Zafra } from '../types';
 import { LoadingSpinner } from '../components/LoadingSpinner';
+import { ErrorAviso } from '../components/ErrorAviso';
 import { TareaEstadoBadge } from '../components/TareaEstadoBadge';
 import { ResumenCostosZafra } from '../components/ResumenCostosZafra';
 import { Breadcrumb, breadcrumbProductor } from '../components/Breadcrumb';
@@ -42,6 +43,8 @@ export const ZafraDetail: React.FC = () => {
   const [tareas, setTareas] = useState<TareaZafra[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [errorCarga, setErrorCarga] = useState<string | null>(null);
+  const [reintento, setReintento] = useState(0);
   const [showModal, setShowModal] = useState(false);
   const [showCosechaSugerencia, setShowCosechaSugerencia] = useState(false);
   const [cerrando, setCerrando] = useState(false);
@@ -84,17 +87,17 @@ export const ZafraDetail: React.FC = () => {
 
       try {
         setLoading(true);
-        setError(null);
+        setErrorCarga(null);
         await reload();
       } catch (err) {
-        setError(mensajeError(err, mensajes.pantallas.errorCargarZafra));
+        setErrorCarga(mensajeError(err, mensajes.pantallas.errorCargarZafra));
       } finally {
         setLoading(false);
       }
     };
 
     load();
-  }, [user, prodId, estId, loteId, cañaveralId, zafraId]);
+  }, [user, prodId, estId, loteId, cañaveralId, zafraId, reintento]);
 
   const buildCierreEconomico = async (rendimiento: {
     tch: number;
@@ -262,14 +265,20 @@ export const ZafraDetail: React.FC = () => {
 
   if (!zafra || !cañaveral) {
     return (
-      <div className="py-20 text-center">
-        <p className="mb-4 text-gray-400">{error || 'Zafra no encontrada'}</p>
-        <Link
-          to={rutas.cañaveral(prodId, estId!, loteId!, cañaveralId!)}
-          className="btn-primary inline-flex"
-        >
-          Volver al cañaveral
-        </Link>
+      <div className="py-20">
+        {errorCarga ? (
+          <ErrorAviso mensaje={errorCarga} onRetry={() => setReintento((n) => n + 1)} />
+        ) : (
+          <div className="text-center">
+            <p className="mb-4 text-gray-400">Zafra no encontrada</p>
+            <Link
+              to={rutas.cañaveral(prodId, estId!, loteId!, cañaveralId!)}
+              className="btn-primary inline-flex"
+            >
+              Volver al cañaveral
+            </Link>
+          </div>
+        )}
       </div>
     );
   }

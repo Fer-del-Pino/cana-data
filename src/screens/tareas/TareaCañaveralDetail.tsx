@@ -38,7 +38,7 @@ export const TareaCañaveralDetail: React.FC = () => {
     prodId && estId && loteId && cañaveralId
       ? rutas.cañaveral(prodId, estId, loteId, cañaveralId)
       : '/';
-  const tareasListaUrl = prodId ? rutas.tareasCañaveralLista(prodId) : '/';
+  const tareasListaUrl = prodId ? rutas.tareasCentro(prodId) : '/';
 
   const metaUsuario = user ? { nombre: user.nombre, email: user.email } : undefined;
 

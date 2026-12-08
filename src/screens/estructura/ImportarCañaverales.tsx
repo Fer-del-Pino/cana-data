@@ -253,7 +253,7 @@ export const ImportarCañaverales: React.FC = () => {
               desde el centro de tareas de cañaveral.
             </p>
             <div className="flex flex-wrap gap-3">
-              <Link to={rutas.tareasCañaveralLista(prodId)} className="btn-primary inline-flex">
+              <Link to={rutas.tareasCentro(prodId)} className="btn-primary inline-flex">
                 Ver tareas creadas
               </Link>
               <Link to={rutas.productorEstructura(prodId)} className="btn-secondary inline-flex">

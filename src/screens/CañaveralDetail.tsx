@@ -15,6 +15,7 @@ import { papeleraService } from '../services/papeleraService';
 import { getPeriodoZafraActual } from '../lib/periodoZafra';
 import { EDAD_CAÑAVERAL_LABELS } from '../lib/edadCañaveral';
 import { BannerEdadDesincronizada } from '../components/BannerEdadDesincronizada';
+import { ErrorAviso } from '../components/ErrorAviso';
 import { rutas } from '../lib/rutas';
 import { mensajeError, mensajes } from '../lib/mensajes';
 import { CañaveralMVP, Zafra, TareaCañaveral } from '../types';
@@ -37,6 +38,8 @@ export const CañaveralDetail: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [abriendo, setAbriendo] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [errorCarga, setErrorCarga] = useState<string | null>(null);
+  const [reintento, setReintento] = useState(0);
   const [zafrasCerradas, setZafrasCerradas] = useState(0);
 
   const periodoActual = getPeriodoZafraActual();
@@ -71,17 +74,17 @@ export const CañaveralDetail: React.FC = () => {
 
       try {
         setLoading(true);
-        setError(null);
+        setErrorCarga(null);
         await reload();
       } catch (err) {
-        setError(mensajeError(err, mensajes.pantallas.errorCargarCañaveral));
+        setErrorCarga(mensajeError(err, mensajes.pantallas.errorCargarCañaveral));
       } finally {
         setLoading(false);
       }
     };
 
     load();
-  }, [user, prodId, estId, loteId, cañaveralId]);
+  }, [user, prodId, estId, loteId, cañaveralId, reintento]);
 
   const periodoAAbrir = cañaveral
     ? cañaveralService.periodoZafraAAbrir(cañaveral, zafrasCerradas)
@@ -124,8 +127,12 @@ export const CañaveralDetail: React.FC = () => {
 
   if (!cañaveral) {
     return (
-      <div className="py-20 text-center">
-        <p className="mb-4 text-gray-400">{error || 'Cañaveral no encontrado'}</p>
+      <div className="space-y-4 py-20">
+        {errorCarga ? (
+          <ErrorAviso mensaje={errorCarga} onRetry={() => setReintento((n) => n + 1)} />
+        ) : (
+          <p className="text-center text-gray-400">Cañaveral no encontrado</p>
+        )}
         <div className="flex flex-wrap justify-center gap-3">
           <Link to={rutas.cañaveralesLista(prodId)} className="btn-primary inline-flex">
             Volver a cañaverales
