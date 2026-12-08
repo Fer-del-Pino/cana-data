@@ -108,6 +108,7 @@ export const AppShell: React.FC = () => {
         </nav>
 
         <div className="border-t border-gray-850 p-3">
+          <p className="mb-2 px-4 text-xs text-gray-500">Fer del Pino</p>
           <button
             onClick={handleSignOut}
             className="flex w-full items-center gap-3 rounded-lg px-4 py-2.5 text-sm font-medium text-gray-400 transition-colors hover:bg-gray-850 hover:text-white"

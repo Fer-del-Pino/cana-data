@@ -1,5 +1,5 @@
 /**
- * Script para poblar catálogos iniciales de CañaGuard
+ * Script para poblar catálogos iniciales de Cana-Data
  * Ejecutar: node scripts/seedData.js
  * 
  * Requiere: Firebase Admin SDK configurado
@@ -312,7 +312,7 @@ async function seedCampañas() {
 
 async function runSeed() {
   try {
-    console.log('🌾 Iniciando seed de CañaGuard...\n');
+    console.log('🌾 Iniciando seed de Cana-Data...\n');
     
     await seedInsumos();
     await seedLabores();

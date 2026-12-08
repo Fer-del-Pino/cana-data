@@ -1,10 +1,10 @@
-# CañaGuard — Plan de implementación para Grok Build
+# Cana-Data — Plan de implementación para Grok Build
 
 > **Instrucción para el agente:** Leé este documento completo antes de tocar código. Implementá **una fase a la vez**. No cambies el stack. Al terminar cada fase, ejecutá `npm run build` y corregí errores antes de continuar.
 
 ---
 
-## 1. Qué es CañaGuard
+## 1. Qué es Cana-Data
 
 PWA desktop-first para gestionar cultivo de caña de azúcar (Argentina). Un productor por cuenta. Flujo principal:
 
@@ -667,7 +667,7 @@ Fase 0 → Fase 1 → Fase 2 → Fase 2b → Fase 3
 ## 13. Prompt general (inicio de sesión Grok Build)
 
 ```
-Estoy en el repo canaguard-pwa, una PWA React+Firebase para gestión de caña de azúcar.
+Estoy en el repo cana-data, una PWA React+Firebase para gestión de caña de azúcar.
 
 Leé docs/GROK_BUILD_PLAN.md completo.
 Confirmá qué fases ya están implementadas revisando el código.
@@ -677,4 +677,4 @@ Reglas: no cambiar stack, desktop-first, UI en español, npm run build al final.
 
 ---
 
-*Última actualización: plan MVP CañaGuard — lotes, zafras, tareas con estados En Plan / Plan Aprobado / Labor Ejecutada.*
+*Última actualización: plan MVP Cana-Data — lotes, zafras, tareas con estados En Plan / Plan Aprobado / Labor Ejecutada.*

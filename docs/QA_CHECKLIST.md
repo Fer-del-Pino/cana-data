@@ -1,4 +1,4 @@
-# Checklist de QA manual — CañaGuard V1
+# Checklist de QA manual — Cana-Data V1
 
 **Entorno:** https://cana-data.web.app  
 **Antes de probar:** Ctrl+F5 (recarga forzada) para evitar caché del service worker.

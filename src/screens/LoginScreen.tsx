@@ -180,7 +180,7 @@ export const LoginScreen: React.FC = () => {
         {/* Footer */}
         <div className="mt-8 text-center text-gray-500 text-xs">
           <p>Versión 1.0.0 • PWA con soporte sin conexión</p>
-          <p className="mt-1">© 2026 Cana-Data. Todos los derechos reservados.</p>
+          <p className="mt-1">© 2026 Cana-Data · Fer del Pino</p>
         </div>
       </div>
     </div>

@@ -1,7 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, Navigate, useSearchParams } from 'react-router-dom';
 import {
-  Calendar,
   CheckCircle,
   ClipboardList,
   Play,
@@ -441,15 +440,6 @@ export const TareasCentro: React.FC = () => {
         volverLabel="Volver a estructura"
       />
 
-      <div className="mb-6 flex flex-wrap gap-2">
-        <Link
-          to={rutas.ordenesTrabajo(prodId)}
-          className="inline-flex items-center gap-2 rounded-lg border border-accent/40 bg-accent/10 px-4 py-2 text-sm font-medium text-accent hover:bg-accent/20"
-        >
-          Órdenes de trabajo (multilote)
-        </Link>
-      </div>
-
       <EsquemaTareas />
 
       <div className="mb-6 flex flex-wrap gap-2">
@@ -478,17 +468,43 @@ export const TareasCentro: React.FC = () => {
         <button
           type="button"
           onClick={() => {
-            if (mostrarCrear) cerrarCrear();
-            else {
-              setMostrarCrear(true);
-              setTipoCrear(null);
-            }
+            setTab('zafra');
+            setTipoCrear('zafra');
+            setMostrarCrear(true);
           }}
           className="ml-auto flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary/90"
         >
-          {mostrarCrear ? <X className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
-          {mostrarCrear ? 'Cancelar' : mensajes.tareas.crearEnCentro}
+          <Plus className="h-4 w-4" />
+          Tarea de zafra
         </button>
+        <button
+          type="button"
+          onClick={() => {
+            setTab('cañaveral');
+            setTipoCrear('cañaveral');
+            setMostrarCrear(true);
+          }}
+          className="flex items-center gap-2 rounded-lg border border-gray-850 px-4 py-2 text-sm font-medium text-gray-200 hover:border-accent/50"
+        >
+          <Plus className="h-4 w-4" />
+          Tarea de cañaveral
+        </button>
+        <Link
+          to={rutas.ordenesTrabajo(prodId)}
+          className="inline-flex items-center gap-2 rounded-lg border border-accent/40 bg-accent/10 px-4 py-2 text-sm font-medium text-accent hover:bg-accent/20"
+        >
+          Órdenes
+        </Link>
+        {mostrarCrear && (
+          <button
+            type="button"
+            onClick={cerrarCrear}
+            className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-gray-400 hover:text-white"
+          >
+            <X className="h-4 w-4" />
+            Cancelar
+          </button>
+        )}
       </div>
 
       {errorCarga && (
@@ -498,40 +514,6 @@ export const TareasCentro: React.FC = () => {
       )}
 
       {error && <p className="mb-4 text-sm text-danger">{error}</p>}
-
-      {mostrarCrear && tipoCrear === null && (
-        <div className="mb-8 rounded-xl border border-accent/30 bg-surface p-6">
-          <h2 className="mb-4 text-lg font-semibold text-white">{mensajes.tareas.elegirTipo}</h2>
-          <div className="grid gap-4 sm:grid-cols-2">
-            <button
-              type="button"
-              onClick={() => {
-                setTipoCrear('zafra');
-                setTab('zafra');
-                // Refrescar zafras abiertas al entrar al formulario (evita lista vacía por race)
-                void cargar();
-              }}
-              className="rounded-xl border border-gray-850 bg-background p-5 text-left transition-colors hover:border-accent/50"
-            >
-              <Calendar className="mb-3 h-6 w-6 text-accent" />
-              <p className="font-semibold text-white">{mensajes.tareas.zafraCard}</p>
-              <p className="mt-1 text-sm text-gray-400">{mensajes.tareas.zafraCardDesc}</p>
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setTipoCrear('cañaveral');
-                setTab('cañaveral');
-              }}
-              className="rounded-xl border border-gray-850 bg-background p-5 text-left transition-colors hover:border-accent/50"
-            >
-              <Sprout className="mb-3 h-6 w-6 text-success" />
-              <p className="font-semibold text-white">{mensajes.tareas.cañaveralCard}</p>
-              <p className="mt-1 text-sm text-gray-400">{mensajes.tareas.cañaveralCardDesc}</p>
-            </button>
-          </div>
-        </div>
-      )}
 
       {mostrarCrear && tipoCrear === 'zafra' && (
         <form

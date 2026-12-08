@@ -1,4 +1,4 @@
-# 🚀 Inicio Rápido - CañaGuard PWA
+# 🚀 Inicio Rápido - Cana-Data PWA
 
 ## ⚡ Setup en 5 Minutos
 
@@ -6,8 +6,8 @@
 
 ```bash
 # Clonar repositorio
-git clone https://github.com/tu-usuario/canaguard-pwa.git
-cd canaguard-pwa
+git clone https://github.com/Fer-del-Pino/cana-data.git
+cd cana-data
 
 # Instalar dependencias
 npm install
@@ -90,7 +90,7 @@ firebase deploy
 
 1. Abre http://localhost:3000
 2. Click en ⊕ en la barra de direcciones
-3. "Instalar CañaGuard"
+3. "Instalar Cana-Data"
 
 ### Mobile (iOS/Android)
 
@@ -115,7 +115,7 @@ npm run lint
 
 Si usas emuladores, crea un usuario:
 
-- Email: test@canaguard.com
+- Autor: Fer del Pino
 - Password: test123456
 
 O usa Google Sign-In (funciona con emuladores).
@@ -155,8 +155,8 @@ npm run build
 
 - Lee [README.md](README.md) para documentación completa
 - Lee [CONTRIBUTING.md](CONTRIBUTING.md) para contribuir
-- Abre [Issues](https://github.com/tu-usuario/canaguard-pwa/issues) para reportar bugs
+- Abre [Issues](https://github.com/Fer-del-Pino/cana-data/issues) para reportar bugs
 
 ---
 
-**¿Dudas?** → soporte@canaguard.com
+**¿Dudas?** → [GitHub Issues](https://github.com/Fer-del-Pino/cana-data/issues)

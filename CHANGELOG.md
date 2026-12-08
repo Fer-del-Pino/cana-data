@@ -1,6 +1,6 @@
 # Changelog
 
-Todos los cambios notables en CañaGuard serán documentados en este archivo.
+Todos los cambios notables en Cana-Data serán documentados en este archivo.
 
 El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/),
 y este proyecto adhiere a [Semantic Versioning](https://semver.org/lang/es/).
@@ -9,7 +9,7 @@ y este proyecto adhiere a [Semantic Versioning](https://semver.org/lang/es/).
 
 ### 🎉 Lanzamiento Inicial
 
-Primera versión estable de CañaGuard PWA.
+Primera versión estable de Cana-Data PWA.
 
 ### ✨ Agregado
 
@@ -143,5 +143,5 @@ Primera versión estable de CañaGuard PWA.
 - MINOR: Nueva funcionalidad compatible
 - PATCH: Correcciones de bugs
 
-[1.0.0]: https://github.com/tu-usuario/canaguard-pwa/releases/tag/v1.0.0
-[Unreleased]: https://github.com/tu-usuario/canaguard-pwa/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/Fer-del-Pino/cana-data/releases/tag/v1.0.0
+[Unreleased]: https://github.com/Fer-del-Pino/cana-data/compare/v1.0.0...HEAD

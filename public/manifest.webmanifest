@@ -1,6 +1,6 @@
 {
-  "name": "CañaGuard - Gestión de Caña de Azúcar",
-  "short_name": "CañaGuard",
+  "name": "Cana-Data - Gestión de Caña de Azúcar",
+  "short_name": "Cana-Data",
   "description": "PWA desktop-first para gestión de establecimientos, lotes, zafras y tareas de caña de azúcar",
   "start_url": "/",
   "display": "standalone",

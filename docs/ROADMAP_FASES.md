@@ -1,4 +1,4 @@
-# CañaGuard — Roadmap de fases futuras
+# Cana-Data — Roadmap de fases futuras
 
 **Producción:** https://cana-data.web.app (Firebase `cana-data`)
 

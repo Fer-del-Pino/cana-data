@@ -1,6 +1,6 @@
-# Guía de Contribución a CañaGuard
+# Guía de Contribución a Cana-Data
 
-¡Gracias por tu interés en contribuir a CañaGuard! Este documento te guiará para hacer contribuciones efectivas.
+¡Gracias por tu interés en contribuir a Cana-Data! Este documento te guiará para hacer contribuciones efectivas.
 
 ## 🤝 Código de Conducta
 
@@ -34,8 +34,8 @@ Para nuevas features o mejoras:
 
 1. **Fork el repositorio**
 ```bash
-git clone https://github.com/tu-usuario/canaguard-pwa.git
-cd canaguard-pwa
+git clone https://github.com/Fer-del-Pino/cana-data.git
+cd cana-data
 ```
 
 2. **Crea una rama de feature**
@@ -228,10 +228,9 @@ VITE_USE_EMULATORS=true npm run dev
 ## 📞 Contacto
 
 ¿Dudas? Contacta a:
-- Email: dev@canaguard.com
-- Discord: [CañaGuard Devs](#)
-- Issues: [GitHub Issues](https://github.com/tu-usuario/canaguard-pwa/issues)
+- Autor: Fer del Pino
+- Issues: [GitHub Issues](https://github.com/Fer-del-Pino/cana-data/issues)
 
 ---
 
-¡Gracias por hacer CañaGuard mejor! 🌾
+¡Gracias por hacer Cana-Data mejor! 🌾

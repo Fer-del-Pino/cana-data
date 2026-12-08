@@ -2,7 +2,7 @@
 
 Aplicación web para llevar el campo de caña de azúcar en Argentina: establecimientos, lotes, cañaverales, zafras y tareas con costo. Pensada para usarla en la computadora. También se puede instalar como PWA.
 
-La licencia es [MIT](LICENSE). Podés usarla, copiarla y modificarla. Se ofrece tal cual, sin garantía y sin soporte comercial.
+La licencia es [MIT](LICENSE). Autor: Fer del Pino. Podés usarla, copiarla y modificarla. Se ofrece tal cual, sin garantía y sin soporte comercial.
 
 ## Costo
 
@@ -32,8 +32,8 @@ En **Configuración → Descargar mis datos** se baja un JSON con toda la cuenta
 ## Usar el código
 
 ```bash
-git clone https://github.com/Fer-del-Pino/canaguard-pwa.git
-cd canaguard-pwa
+git clone https://github.com/Fer-del-Pino/cana-data.git
+cd cana-data
 npm install
 cp .env.example .env
 ```
